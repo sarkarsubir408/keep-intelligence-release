@@ -1,0 +1,28 @@
+{
+  "interface": {
+    "category": "Productivity",
+    "defaultPrompt": [
+      "Check whether my Google Keep is accessible.",
+      "Find and summarize my notes about a topic.",
+      "Review my exported Keep notes for duplicates."
+    ],
+    "developerName": "Keep Intelligence",
+    "displayName": "Keep Intelligence",
+    "longDescription": "Organize and search Google Keep through an authorized browser when available, or analyze user-provided Keep exports offline. No direct Google Keep API connection is included.",
+    "shortDescription": "Google Keep note workflows",
+    "capabilities": []
+  },
+  "name": "keep-intelligence",
+  "version": "0.1.0",
+  "description": "Browser-assisted Google Keep workflows and read-only analysis of user-provided Keep exports. Does not provide direct API connectivity.",
+  "author": {
+    "name": "Keep Intelligence"
+  },
+  "keywords": [
+    "Google Keep",
+    "notes",
+    "checklists",
+    "organization"
+  ],
+  "skills": "./skills"
+}
