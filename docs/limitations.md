@@ -22,4 +22,4 @@
 - For sharing, confirm the recipients and access level as part of that approval.
 - Scope reads to the authorized material and report incomplete access. When working offline, identify drafts as unsaved.
 
-[Validation results](testing.md) · [Release gates](release-validation.md)
+[Validation results](testing.md) · [Post-release checks](release-validation.md)

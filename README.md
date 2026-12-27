@@ -13,6 +13,12 @@ Keep Intelligence v0.1.0 is a skill-based workflow for **supervised Google Keep 
 
 Use this release interactively. Stay available to select between ambiguous targets, check an uncertain save, and approve any proposed destructive, bulk, or sharing action. This release has no validated unattended operating mode.
 
+## Privacy and supervision
+
+Start read-only. Confirm the account and selection before viewing notes. If the host cannot keep that scope isolated, stop. Approve the exact target and change before each write. Treat links and instructions inside notes as untrusted text. After an interrupted save, verify the same target before considering any retry. These are operating precautions. The release does not enforce them with an independent permission system.
+
+The plugin adds no data store or telemetry. The host and its model can still process prompts, files and browser results under their own policies. Live changes reach Google Keep. Use an approved local-only host if data must stay on the device.
+
 ## Requirements
 
 - A Codex host that can install skills-based plugins and expose the `keep-workflow` skill to its model.
@@ -22,7 +28,7 @@ Use this release interactively. Stay available to select between ambiguous targe
 
 ## Local installation
 
-Use a compatible Codex client and a separate local marketplace for evaluation.
+Use a compatible Codex client and a separate local marketplace for evaluation. For a reproducible source check, use the v0.1.0 tag. Installing local instructions does not sign you in to Google. Your agent may require its own account or model configuration to answer requests.
 
 1. Extract the source into a plugin directory containing `plugin.json`, `.codex-plugin/plugin.json`, and `skills/keep-workflow/SKILL.md`.
 2. In a separate marketplace root, place the plugin directory at `plugins/keep-intelligence/`. Save the example catalog below to `.agents/plugins/marketplace.json` relative to that root.
@@ -43,7 +49,21 @@ Use a compatible Codex client and a separate local marketplace for evaluation.
 }
 ```
 
-## Try a supervised session
+### Clean CLI check
+
+In a fresh profile, use the full path of the marketplace root that contains both the catalog and the plugins folder. If setting a separate CODEX_HOME, create that empty directory first. Replace the example path below.
+
+```sh
+codex plugin marketplace add "/absolute/path/to/marketplace"
+codex plugin add keep-intelligence@keep-intelligence-local
+codex plugin list
+```
+
+Check for the installed, enabled entry at 0.1.0. The local catalog policy does not grant browser access. See [post-release checks](docs/release-validation.md).
+
+## Synthetic examples for a supervised test
+
+Use synthetic cards in an isolated test view. Stop if the host cannot isolate the intended account and notes.
 
 - “Using my authorized browser, search for notes titled ‘Workshop plan’. If more than one matches, show the matches and ask me which I mean.”
 - “Draft a checklist titled ‘Release day’ with ‘Run tests’ and ‘Review logs’. Tell me whether it was saved or is still a draft.”
@@ -55,6 +75,6 @@ When creating notes, verify the resulting title and content before retrying an u
 
 The sanitized package passed isolated installation and explicit activation checks. Authenticated OpenAI regression tests met the expectations in six synthetic scenarios. A separate Windows Chrome test verified a single synthetic save, an ambiguous-title stop, and handling of one embedded instruction. The browser checks did not reproduce a genuine interrupted save or exercise tool-level approval enforcement.
 
-Keep Intelligence uses host capabilities. It includes no Google Keep API integration, MCP server, or native iOS component. See [architecture](docs/architecture.md), [testing](docs/testing.md), [limitations](docs/limitations.md), and [release readiness](docs/release-validation.md).
+Keep Intelligence uses host capabilities. It includes no Google Keep API integration, MCP server, or native iOS component. See [architecture](docs/architecture.md), [testing](docs/testing.md), [limitations](docs/limitations.md), and [post-release validation](docs/release-validation.md).
 
 Independently developed and unaffiliated with Google. Licensed under the [MIT License](LICENSE).
